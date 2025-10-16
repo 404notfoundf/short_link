@@ -46,6 +46,7 @@ public class UserRespDTO {
     /**
      * 手机号
      */
+    // 进行 serialize
     @JsonSerialize(using = PhoneDesensitizationSerializer.class)
     private String phone;
 

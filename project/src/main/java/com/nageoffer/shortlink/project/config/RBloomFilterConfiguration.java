@@ -29,13 +29,14 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RBloomFilterConfiguration {
 
+    // 链接创建的布隆过滤器配置
     /**
      * 防止短链接创建查询数据库的布隆过滤器
      */
     @Bean
     public RBloomFilter<String> shortUriCreateCachePenetrationBloomFilter(RedissonClient redissonClient) {
         RBloomFilter<String> cachePenetrationBloomFilter = redissonClient.getBloomFilter("shortUriCreateCachePenetrationBloomFilter");
-        cachePenetrationBloomFilter.tryInit(100000000L, 0.001);
+        cachePenetrationBloomFilter.tryInit(100000000L, 0.001); // 预期存入的数据 ， 误判率
         return cachePenetrationBloomFilter;
     }
 }

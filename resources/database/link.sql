@@ -1,3 +1,6 @@
+CREATE DATABASE short_link;
+USE short_link;
+
 CREATE TABLE `t_group_0`
 (
     `id`          bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',

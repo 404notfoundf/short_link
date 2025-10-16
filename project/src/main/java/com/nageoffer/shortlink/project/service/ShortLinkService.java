@@ -48,6 +48,9 @@ public interface ShortLinkService extends IService<ShortLinkDO> {
      */
     ShortLinkCreateRespDTO createShortLink(ShortLinkCreateReqDTO requestParam);
 
+
+    // 删除短链接后, 可以使用一个表来存储, use
+
     /**
      * 根据分布式锁创建短链接
      *

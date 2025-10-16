@@ -69,7 +69,7 @@ public class ShortLinkController {
             value = "create_short-link",
             blockHandler = "createShortLinkBlockHandlerMethod",
             blockHandlerClass = CustomBlockHandler.class
-    )
+    ) // Sentinel 资源熔断降级处理
     public Result<ShortLinkCreateRespDTO> createShortLink(@RequestBody ShortLinkCreateReqDTO requestParam) {
         return Results.success(shortLinkService.createShortLink(requestParam));
     }

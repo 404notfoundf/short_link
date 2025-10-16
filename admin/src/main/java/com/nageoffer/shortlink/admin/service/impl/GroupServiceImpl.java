@@ -88,9 +88,11 @@ public class GroupServiceImpl extends ServiceImpl<GroupMapper, GroupDO> implemen
             if (CollUtil.isNotEmpty(groupDOList) && groupDOList.size() == groupMaxNum) {
                 throw new ClientException(String.format("已超出最大分组数：%d", groupMaxNum));
             }
+
             int retryCount = 0;
             int maxRetries = 10;
             String gid = null;
+
             while (retryCount < maxRetries) {
                 gid = saveGroupUniqueReturnGid();
                 if (StrUtil.isNotEmpty(gid)) {
@@ -101,7 +103,7 @@ public class GroupServiceImpl extends ServiceImpl<GroupMapper, GroupDO> implemen
                             .name(groupName)
                             .build();
                     baseMapper.insert(groupDO);
-                    gidRegisterCachePenetrationBloomFilter.add(gid);
+                    gidRegisterCachePenetrationBloomFilter.add(gid); // 数据库操作操了，就不需要操作布隆该过滤器了
                     break;
                 }
                 retryCount++;
@@ -171,9 +173,11 @@ public class GroupServiceImpl extends ServiceImpl<GroupMapper, GroupDO> implemen
 
     private String saveGroupUniqueReturnGid() {
         String gid = RandomGenerator.generateRandom();
+
         if (gidRegisterCachePenetrationBloomFilter.contains(gid)) {
             return null;
         }
+
         GroupUniqueDO groupUniqueDO = GroupUniqueDO.builder()
                 .gid(gid)
                 .build();

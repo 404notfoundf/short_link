@@ -44,7 +44,6 @@ import static com.nageoffer.shortlink.admin.common.convention.errorcode.BaseErro
 
 /**
  * 用户操作流量风控过滤器
- * 公众号：马丁玩编程，回复：加群，添加马哥微信（备注：link）获取项目资料
  */
 @Slf4j
 @RequiredArgsConstructor
@@ -64,12 +63,14 @@ public class UserFlowRiskControlFilter implements Filter {
         String username = Optional.ofNullable(UserContext.getUsername()).orElse("other");
         Long result;
         try {
+            // keys是作为一个list传入
             result = stringRedisTemplate.execute(redisScript, Lists.newArrayList(username), userFlowRiskControlConfiguration.getTimeWindow());
         } catch (Throwable ex) {
             log.error("执行用户请求流量限制LUA脚本出错", ex);
             returnJson((HttpServletResponse) response, JSON.toJSONString(Results.failure(new ClientException(FLOW_LIMIT_ERROR))));
             return;
         }
+        // 窗口下下访问的次数大于 设置的次数
         if (result == null || result > userFlowRiskControlConfiguration.getMaxAccessCount()) {
             returnJson((HttpServletResponse) response, JSON.toJSONString(Results.failure(new ClientException(FLOW_LIMIT_ERROR))));
             return;

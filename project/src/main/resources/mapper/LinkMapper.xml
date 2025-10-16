@@ -29,6 +29,18 @@
           AND full_short_url = #{fullShortUrl}
     </update>
 
+<!--    COALESCE 没有记录 返回0
+
+choose是对一个值进行多重判断
+<choose>
+    <when test="orderTag == 1">xxx</when>
+    <when test="orderTag == 2">xxx</when>
+</choose>
+
+if是对一个值进行单一判断
+<if test="orderTag != null"> orderTag = #{orderTag} </if>
+
+ -->
     <!-- 分页查询短链接 -->
     <select id="pageLink" parameterType="com.nageoffer.shortlink.project.dto.req.ShortLinkPageReqDTO"
             resultType="com.nageoffer.shortlink.project.dao.entity.ShortLinkDO">

@@ -62,6 +62,7 @@ public class TokenValidateGatewayFilterFactory extends AbstractGatewayFilterFact
                 String username = request.getHeaders().getFirst("username");
                 String token = request.getHeaders().getFirst("token");
                 Object userInfo;
+                // 如果都能找到
                 if (StringUtils.hasText(username) && StringUtils.hasText(token) && (userInfo = stringRedisTemplate.opsForHash().get("short-link:login:" + username, token)) != null) {
                     JSONObject userInfoJsonObject = JSON.parseObject(userInfo.toString());
                     ServerHttpRequest.Builder builder = exchange.getRequest().mutate().headers(httpHeaders -> {
@@ -70,6 +71,8 @@ public class TokenValidateGatewayFilterFactory extends AbstractGatewayFilterFact
                     });
                     return chain.filter(exchange.mutate().request(builder.build()).build());
                 }
+
+                // 说明有问题
                 ServerHttpResponse response = exchange.getResponse();
                 response.setStatusCode(HttpStatus.UNAUTHORIZED);
                 return response.writeWith(Mono.fromSupplier(() -> {

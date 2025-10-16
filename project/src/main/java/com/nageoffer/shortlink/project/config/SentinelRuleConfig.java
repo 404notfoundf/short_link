@@ -33,6 +33,7 @@ import java.util.List;
 @Component
 public class SentinelRuleConfig implements InitializingBean {
 
+    // 限流
     @Override
     public void afterPropertiesSet() throws Exception {
         List<FlowRule> rules = new ArrayList<>();

@@ -39,6 +39,7 @@ public class ShortLinkStatsStreamInitializeTask implements InitializingBean {
     public void afterPropertiesSet() throws Exception {
         Boolean hasKey = stringRedisTemplate.hasKey(SHORT_LINK_STATS_STREAM_TOPIC_KEY);
         if (hasKey == null || !hasKey) {
+            // 绑定 topic 和 group的关系
             stringRedisTemplate.opsForStream().createGroup(SHORT_LINK_STATS_STREAM_TOPIC_KEY, SHORT_LINK_STATS_STREAM_GROUP_KEY);
         }
     }
